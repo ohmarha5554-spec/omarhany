@@ -2,148 +2,640 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Omar Hany's portfolio</title>
-<meta name="claude:search" content="Personal portfolio website for Omar Hany, a full stack developer. A clean white and blue page: his photo steps out of a blue frame and moves with the pointer, followed by three illustrated projects (Smartline, Credo W and StockFlow), experience, education, skills and contact details. Also known as a personal site or online resume.">
+<title>Omar Hany Adel Saed — Full Stack Developer</title>
+<meta name="description" content="Portfolio of Omar Hany Adel Saed, a Full Stack Developer and Computer Science student at Alamein International University building practical web applications with React, Node.js, MySQL, and PostgreSQL.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<meta property="og:title" content="Omar Hany Adel Saed — Full Stack Developer">
+<meta property="og:description" content="Full Stack Developer specializing in React, Node.js, MySQL, and PostgreSQL. Explore projects including Smartline, Credo W, and StockFlow.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101114);--ink:light-dark(#14161c,#f2f3f5);--soft:light-dark(#555b68,#abb0bb);--line:light-dark(#dcdee3,#30333b);--blue:#2347e8;--link:light-dark(#2347e8,#93a8ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d0f14);
+  --surface:light-dark(#f6f7fb,#151821);
+  --surface-2:light-dark(#eef1f8,#1c202c);
+  --ink:light-dark(#11131a,#f2f4f8);
+  --soft:light-dark(#525866,#a3aab8);
+  --line:light-dark(#e2e5ed,#262b38);
+  --nav-bg:light-dark(rgba(255,255,255,.84),rgba(13,15,20,.84));
+  --blue:#2347e8;
+  --blue-hover:#1733b4;
+  --blue-soft:light-dark(#eef2ff,rgba(35,71,232,.16));
+  --link:light-dark(#2347e8,#8fa5ff);
+  --shadow:light-dark(0 12px 32px -12px rgba(17,19,26,.08),0 12px 32px -12px rgba(0,0,0,.45));
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",Arial,sans-serif;overflow-x:clip}
-.band{padding:clamp(56px,8vw,112px) max(calc((100vw - 1180px)/2),5vw,16px)}
-h1,h2,h3,p{margin:0}
-h2{font-size:clamp(32px,4.2vw,50px);font-weight:700;line-height:1.05;letter-spacing:-.025em}
-h3{font-size:clamp(25px,2.8vw,34px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:17px/1.65 "Schibsted Grotesk",system-ui,-apple-system,Arial,sans-serif;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p,ul{margin:0}
+ul{padding:0;list-style:none}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--link);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<style>
-nav{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(calc((100vw - 1180px)/2),5vw,16px)}
-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
-nav>a{font-weight:700;font-size:19px;white-space:nowrap}
-nav div{display:flex;gap:clamp(16px,3vw,34px)}
-nav div a:hover{color:var(--link)}
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center;padding-block:clamp(36px,5vw,64px)}
-h1{font-size:clamp(46px,7vw,88px);font-weight:700;line-height:1;letter-spacing:-.04em}
-.role{margin-top:14px;font-size:clamp(21px,2.4vw,28px);font-weight:600;color:var(--link)}
-.lead{margin-top:20px;max-width:46ch;font-size:19px;color:var(--soft)}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:2px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;font:600 17px/1 "Schibsted Grotesk",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
-.btn:hover{background:#1733b4;border-color:#1733b4}
-.btn.alt{background:none;border-color:var(--line);color:var(--ink)}
-.btn.alt:hover{border-color:var(--link);color:var(--link)}
-.stage{--w:min(400px,100%);width:var(--w);justify-self:center;aspect-ratio:1/1.42;perspective:1000px;touch-action:pan-y}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:4px}
+
+.band{padding:clamp(56px,8vw,108px) max(calc((100vw - 1180px)/2),5vw,20px)}
+.section-head{display:flex;flex-direction:column;gap:12px;max-width:62ch}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--link);
+}
+h2{font-size:clamp(32px,4.2vw,48px);font-weight:700;line-height:1.08;letter-spacing:-.025em}
+h3{font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
+.section-sub{color:var(--soft);font-size:18px}
+
+/* Navigation */
+nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  background:var(--nav-bg);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  padding:10px max(calc((100vw - 1180px)/2),5vw,20px);
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-height:44px;
+  text-decoration:none;
+  font-weight:700;
+  font-size:18px;
+  letter-spacing:-.015em;
+  white-space:nowrap;
+}
+.brand-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--blue);
+  box-shadow:0 0 0 4px var(--blue-soft);
+}
+.nav-right{display:flex;align-items:center;gap:clamp(12px,2.5vw,28px)}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,2.6vw,30px)}
+.nav-links a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  text-decoration:none;
+  font-weight:500;
+  font-size:16px;
+  color:var(--soft);
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--ink)}
+.theme-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;
+  height:40px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface);
+  color:var(--ink);
+  cursor:pointer;
+  transition:border-color .2s,background .2s;
+}
+.theme-btn:hover{border-color:var(--link);background:var(--surface-2)}
+.theme-btn svg{width:18px;height:18px}
+
+/* Hero */
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,.95fr);
+  gap:clamp(32px,6vw,84px);
+  align-items:center;
+  padding-block:clamp(40px,6vw,76px);
+}
+.status-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 14px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--surface);
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:20px;
+}
+.status-pill::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#16a34a;
+  box-shadow:0 0 0 3px rgba(22,163,74,.2);
+}
+h1{font-size:clamp(44px,6.4vw,80px);font-weight:800;line-height:1;letter-spacing:-.04em}
+.role{margin-top:14px;font-size:clamp(20px,2.2vw,26px);font-weight:600;color:var(--link)}
+.lead{margin-top:18px;max-width:48ch;font-size:18px;color:var(--soft)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:48px;
+  padding:0 22px;
+  border:1.5px solid var(--blue);
+  border-radius:10px;
+  background:var(--blue);
+  color:#fff;
+  font:600 16px/1 "Schibsted Grotesk",system-ui,sans-serif;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background .2s,border-color .2s,transform .15s;
+}
+.btn:hover{background:var(--blue-hover);border-color:var(--blue-hover);transform:translateY(-1px)}
+.btn.alt{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.alt:hover{border-color:var(--link);color:var(--link);background:var(--surface-2)}
+
+.hero-stack{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin-top:28px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+}
+.hero-stack span.label{
+  font-size:13px;
+  font-weight:600;
+  color:var(--soft);
+  margin-right:6px;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  padding:5px 12px;
+  border-radius:8px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink);
+}
+
+/* Portrait Stage */
+.stage{--w:min(390px,100%);width:var(--w);justify-self:center;aspect-ratio:1/1.42;perspective:1000px;touch-action:pan-y}
 .card{position:relative;width:100%;height:100%;will-change:transform}
-.frame{position:absolute;inset:21% 0 0;border-radius:14px;background:linear-gradient(160deg,#5b7bff,var(--blue) 62%);overflow:hidden}
+.frame{
+  position:absolute;
+  inset:21% 0 0;
+  border-radius:18px;
+  background:linear-gradient(160deg,#5b7bff,var(--blue) 62%);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
 .frame svg{position:absolute;inset:-6%;width:112%;height:112%;will-change:transform}
-.clip{position:absolute;inset:0;clip-path:inset(-20% 0 0 0 round 0 0 14px 14px)}
+.clip{position:absolute;inset:0;clip-path:inset(-20% 0 0 0 round 0 0 18px 18px)}
 .me{position:absolute;left:3%;top:1%;width:94%;height:auto;will-change:transform;animation:rise .9s cubic-bezier(.2,.9,.3,1)}
 @keyframes rise{from{translate:0 14%;opacity:0}to{translate:0 0;opacity:1}}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.stage{--w:min(320px,82%);order:-1}}
-@media(max-width:420px){nav div a:nth-child(2){display:none}}
-</style>
-<nav><a href="#top">Omar Hany</a><div><a href="#work">Work</a><a href="#about">Experience</a><a href="#contact">Contact</a></div></nav>
-<header class="band hero" id="top">
-  <div>
-    <h1>Omar Hany</h1>
-    <p class="role">Full stack developer</p>
-    <p class="lead">I build web applications with React and Node.js, from the interface down to the database. I care about software that is practical, reliable and easy to use.</p>
-    <div class="acts"><a class="btn" href="#work">View my work</a><a class="btn alt" href="#contact">Get in touch</a></div>
-  </div>
-  <div class="stage"><div class="card">
-    <div class="frame"><svg viewBox="0 0 400 450" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" aria-hidden="true"><circle cx="200" cy="150" r="90"/><circle cx="200" cy="150" r="150"/><circle cx="200" cy="150" r="215"/><circle cx="200" cy="150" r="285"/><circle cx="200" cy="150" r="360"/></svg></div>
-    <div class="clip"><img class="me" src="omar.webp" width="771" height="1344" alt="Omar Hany smiling, hands in his pockets, in a black jacket and white T-shirt"></div>
-  </div></div>
-</header>
 
-<style>
+/* Selected Work */
 .work{border-top:1px solid var(--line)}
-.work>p{margin-top:12px;color:var(--soft);font-size:15px}
-.proj{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(22px,5vw,72px);align-items:center;margin-top:clamp(40px,6vw,80px)}
-.proj:nth-of-type(even) svg{order:2}
-@media(min-width:761px){.proj:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
-.proj svg{display:block;width:100%;height:auto;border-radius:14px}
-.proj p{margin-top:12px;color:var(--soft);font-size:18px;max-width:40ch}
-.proj .tech{color:var(--ink);font-weight:600;font-size:17px}
+.projects{display:flex;flex-direction:column;gap:clamp(32px,5vw,56px);margin-top:clamp(36px,5vw,56px)}
+.proj{
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  gap:clamp(24px,4.5vw,56px);
+  align-items:center;
+  padding:clamp(20px,3vw,32px);
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:var(--surface);
+  transition:border-color .25s,box-shadow .25s,transform .25s;
+}
+.proj:hover{border-color:var(--link);box-shadow:var(--shadow);transform:translateY(-2px)}
+.proj:nth-of-type(even) .proj-art{order:2}
+@media(min-width:761px){.proj:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+.proj-art svg{display:block;width:100%;height:auto;border-radius:12px}
+.proj-body{display:flex;flex-direction:column;gap:12px}
+.proj-tag{
+  display:inline-flex;
+  align-self:flex-start;
+  padding:4px 10px;
+  border-radius:6px;
+  background:var(--blue-soft);
+  color:var(--link);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.03em;
+}
+.proj-body p{color:var(--soft);font-size:17px;max-width:46ch}
+.proj-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.proj-tags span{
+  padding:4px 11px;
+  border-radius:7px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+}
+
 .bus{offset-path:path("M60 330H210Q240 330 240 300V190Q240 160 270 160H430Q460 160 460 130V70");offset-rotate:0deg;animation:ride 7s ease-in-out infinite alternate}
 @keyframes ride{from{offset-distance:0}to{offset-distance:100%}}
 .lvl{transform-box:fill-box;transform-origin:left;animation:fill 4s ease-in-out infinite alternate}
 @keyframes fill{from{transform:scaleX(.72)}to{transform:none}}
 .pick{animation:pick 3s ease-in-out infinite alternate}
 @keyframes pick{from{transform:none}to{transform:translateY(-10px)}}
-@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(even) svg{order:0}}
-</style>
-<main>
-<section class="band work" id="work">
-  <h2>Selected work</h2>
-  <p>The drawings illustrate each idea. They are not screenshots.</p>
-  <article class="proj">
-    <svg viewBox="0 0 560 380" aria-hidden="true"><path fill="#dfe6ff" d="M0 0h560v380H0z"/><g fill="#c6d2ff"><rect x="30" y="30" width="150" height="100" rx="10"/><rect x="30" y="170" width="150" height="110" rx="10"/><rect x="300" y="30" width="110" height="84" rx="10"/><rect x="300" y="208" width="230" height="142" rx="10"/><rect x="506" y="30" width="80" height="130" rx="10"/></g><path d="M60 330H210Q240 330 240 300V190Q240 160 270 160H430Q460 160 460 130V70" fill="none" stroke="#2347e8" stroke-width="16" stroke-linecap="round"/><g fill="#fff" stroke="#14161c" stroke-width="6"><circle cx="60" cy="330" r="13"/><circle cx="240" cy="245" r="13"/><circle cx="350" cy="160" r="13"/><circle cx="460" cy="70" r="13"/></g><g class="bus"><rect x="-32" y="-20" width="64" height="38" rx="9" fill="#14161c"/><path d="M-24-12h14v13h-14zM-6-12H8V1H-6zM12-12h13V1H12z" fill="#dfe6ff"/><circle cx="-16" cy="19" r="7" fill="#14161c"/><circle cx="16" cy="19" r="7" fill="#14161c"/></g></svg>
-    <div><h3>Smartline</h3><p>An AI transportation platform. I contributed to it as part of the development work.</p><p class="tech">React, Node.js</p></div>
-  </article>
-  <article class="proj">
-    <svg viewBox="0 0 560 380" aria-hidden="true"><path fill="#14161c" d="M0 0h560v380H0z"/><rect x="40" y="36" width="480" height="380" rx="14" fill="#fff"/><rect x="64" y="60" width="88" height="14" rx="7" fill="#14161c"/><rect x="330" y="56" width="110" height="22" rx="11" fill="#e6e8ee"/><path d="M462 58h8l6 22h20l5-16h-28" fill="none" stroke="#14161c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="500" cy="56" r="8" fill="#2347e8"/><g fill="#eceef4"><rect x="64" y="104" width="132" height="168" rx="10"/><rect x="364" y="104" width="132" height="168" rx="10"/></g><g class="pick"><rect x="214" y="104" width="132" height="168" rx="10" fill="#dfe6ff"/><path d="M250 160h60l8 76h-76z" fill="#2347e8"/><path d="M264 168v-12a16 16 0 0 1 32 0v12" fill="none" stroke="#14161c" stroke-width="6" stroke-linecap="round"/></g><path d="M112 146l18 12 18-12 26 20-14 20-10-6v52h-40v-52l-10 6-14-20z" fill="#14161c"/><path d="M398 160h50v56a14 14 0 0 1-14 14h-22a14 14 0 0 1-14-14z" fill="#8094d8"/><path d="M448 172h8a14 14 0 0 1 0 30h-8" fill="none" stroke="#8094d8" stroke-width="8"/><g fill="#cfd3dd"><rect x="64" y="290" width="92" height="12" rx="6"/><rect x="214" y="290" width="92" height="12" rx="6"/><rect x="364" y="290" width="92" height="12" rx="6"/></g><g fill="#14161c"><rect x="64" y="314" width="48" height="12" rx="6"/><rect x="214" y="314" width="48" height="12" rx="6"/><rect x="364" y="314" width="48" height="12" rx="6"/></g></svg>
-    <div><h3>Credo W</h3><p>An e-commerce platform for online shopping.</p><p class="tech">React, Node.js</p></div>
-  </article>
-  <article class="proj">
-    <svg viewBox="0 0 560 380" aria-hidden="true"><path fill="#2347e8" d="M0 0h560v380H0z"/><g fill="#fff"><rect x="40" y="40" width="480" height="66" rx="10"/><rect x="40" y="118" width="480" height="66" rx="10"/><rect x="40" y="196" width="480" height="66" rx="10"/><rect x="40" y="274" width="480" height="66" rx="10"/></g><g id="stock"></g></svg>
-    <div><h3>StockFlow</h3><p>An inventory management system for keeping track of stock.</p><p class="tech">In progress</p></div>
-  </article>
-</section>
 
-<style>
-.about{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
-.about dl{margin:0}
-.about dt{font-size:22px;font-weight:700;line-height:1.25}
-.about dt:not(:first-child){margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
-.about dd{margin:6px 0 0;color:var(--soft);max-width:60ch}
-.about dd b{color:var(--ink);font-weight:600}
-@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about h2:not(:first-child){margin-top:24px}}
-</style>
-<section class="band about" id="about">
-  <h2>Experience</h2>
-  <dl>
-    <dt>Acwad Technology</dt><dd><b>Web development, 6 months</b></dd><dd>Worked on web applications with React and Node.js, contributing to both frontend and backend development.</dd>
-  </dl>
-  <h2>Education</h2>
-  <dl>
-    <dt>Alamein International University</dt><dd><b>Computer Science, third-year student</b></dd>
-  </dl>
-  <h2>Skills</h2>
-  <dl>
-    <dt>Frontend</dt><dd>React</dd>
-    <dt>Backend</dt><dd>Node.js</dd>
-    <dt>Databases</dt><dd>MySQL, PostgreSQL</dd>
-    <dt>Languages</dt><dd>Arabic (native), English (intermediate)</dd>
-  </dl>
-</section>
-</main>
+/* About, Experience & Skills */
+.about{border-top:1px solid var(--line)}
+.about-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(20px,3vw,32px);
+  margin-top:clamp(32px,4.5vw,48px);
+}
+.panel{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  padding:clamp(22px,3vw,30px);
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--surface);
+}
+.panel.full{grid-column:1 / -1}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.panel-title{font-size:21px;font-weight:700;letter-spacing:-.015em}
+.panel-meta{font-size:14px;font-weight:600;color:var(--link)}
+.panel-sub{font-size:16px;font-weight:600;color:var(--ink)}
+.panel p,.panel li{color:var(--soft);font-size:16px}
+.bullet-list{display:flex;flex-direction:column;gap:8px}
+.bullet-list li{position:relative;padding-left:18px}
+.bullet-list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:10px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--blue);
+}
 
-<style>
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin-top:4px;
+}
+.skill-box{
+  padding:16px;
+  border-radius:12px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.skill-box h4{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.skill-pills{display:flex;flex-wrap:wrap;gap:7px}
+.skill-pills span{
+  padding:4px 10px;
+  border-radius:6px;
+  background:var(--surface-2);
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink);
+}
+
+/* Footer / Contact */
 footer{background:var(--blue);color:#fff}
-footer p{margin-top:14px;font-size:19px;max-width:48ch}
-.mail{display:inline-block;margin-top:34px;font-size:clamp(22px,4.6vw,52px);font-weight:700;letter-spacing:-.025em;line-height:1.15;text-underline-offset:.14em;text-decoration-thickness:2px;overflow-wrap:anywhere}
-footer .acts{align-items:center}
+.footer-inner{display:flex;flex-direction:column;gap:14px}
+footer .eyebrow{color:rgba(255,255,255,.8)}
+footer p{font-size:18px;max-width:50ch;color:rgba(255,255,255,.9)}
+.mail{
+  display:inline-block;
+  margin-top:16px;
+  font-size:clamp(22px,4.4vw,48px);
+  font-weight:700;
+  letter-spacing:-.025em;
+  line-height:1.15;
+  text-underline-offset:.14em;
+  text-decoration-thickness:2px;
+  overflow-wrap:anywhere;
+}
+footer .acts{margin-top:20px;align-items:center}
 footer .btn{background:#fff;border-color:#fff;color:#1733b4}
 footer .btn:hover{background:#dfe6ff;border-color:#dfe6ff}
-footer .tel{display:inline-flex;align-items:center;min-height:50px;padding:0 8px;font-weight:600;font-size:19px}
+footer .btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+footer .btn.ghost:hover{background:rgba(255,255,255,.22);border-color:#fff}
+footer .tel{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;font-weight:600;font-size:17px;text-decoration:none}
+footer .tel:hover{text-decoration:underline}
+.footer-bottom{
+  margin-top:40px;
+  padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.22);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  font-size:14px;
+  color:rgba(255,255,255,.78);
+}
 footer :focus-visible{outline-color:#fff}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .stage{--w:min(320px,84%);order:-1}
+  .proj{grid-template-columns:minmax(0,1fr)}
+  .proj:nth-of-type(even) .proj-art{order:0}
+  .about-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){
+  .skills-grid{grid-template-columns:minmax(0,1fr)}
+  .nav-links a:nth-child(2){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
 </style>
+</head>
+<body>
+
+<nav aria-label="Primary">
+  <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Omar Hany</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#work">Projects</a>
+      <a href="#about">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+      <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div>
+    <div class="status-pill">Open to Full Stack opportunities</div>
+    <h1>Omar Hany<br>Adel Saed</h1>
+    <p class="role">Full Stack Developer</p>
+    <p class="lead">Computer Science student at Alamein International University with hands-on web development experience at Acwad Technology. I build practical, reliable, and user-focused web applications with React, Node.js, MySQL, and PostgreSQL.</p>
+    <div class="acts">
+      <a class="btn" href="#work">View Projects</a>
+      <a class="btn alt" href="#contact">Get in Touch</a>
+      <a class="btn alt" href="https://github.com/ohmarha5554-spec" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+    <div class="hero-stack" aria-label="Core stack">
+      <span class="label">Core Stack</span>
+      <span class="chip">React</span>
+      <span class="chip">Node.js</span>
+      <span class="chip">PostgreSQL</span>
+      <span class="chip">MySQL</span>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="card">
+      <div class="frame">
+        <svg viewBox="0 0 400 450" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" aria-hidden="true">
+          <circle cx="200" cy="150" r="90"/><circle cx="200" cy="150" r="150"/><circle cx="200" cy="150" r="215"/><circle cx="200" cy="150" r="285"/><circle cx="200" cy="150" r="360"/>
+        </svg>
+      </div>
+      <div class="clip">
+        <img class="me" src="omar.webp" width="771" height="1344" alt="Omar Hany Adel Saed smiling, hands in his pockets, in a black jacket and white T-shirt">
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band work" id="work">
+    <div class="section-head reveal">
+      <span class="eyebrow">Selected Work</span>
+      <h2>Projects built end-to-end</h2>
+      <p class="section-sub">A selection of full-stack web applications and platforms I have built and contributed to.</p>
+    </div>
+
+    <div class="projects">
+      <article class="proj reveal">
+        <div class="proj-art">
+          <svg viewBox="0 0 560 380" aria-hidden="true">
+            <path fill="#dfe6ff" d="M0 0h560v380H0z"/>
+            <g fill="#c6d2ff">
+              <rect x="30" y="30" width="150" height="100" rx="10"/><rect x="30" y="170" width="150" height="110" rx="10"/><rect x="300" y="30" width="110" height="84" rx="10"/><rect x="300" y="208" width="230" height="142" rx="10"/><rect x="506" y="30" width="80" height="130" rx="10"/>
+            </g>
+            <path d="M60 330H210Q240 330 240 300V190Q240 160 270 160H430Q460 160 460 130V70" fill="none" stroke="#2347e8" stroke-width="16" stroke-linecap="round"/>
+            <g fill="#fff" stroke="#14161c" stroke-width="6">
+              <circle cx="60" cy="330" r="13"/><circle cx="240" cy="245" r="13"/><circle cx="350" cy="160" r="13"/><circle cx="460" cy="70" r="13"/>
+            </g>
+            <g class="bus">
+              <rect x="-32" y="-20" width="64" height="38" rx="9" fill="#14161c"/>
+              <path d="M-24-12h14v13h-14zM-6-12H8V1H-6zM12-12h13V1H12z" fill="#dfe6ff"/>
+              <circle cx="-16" cy="19" r="7" fill="#14161c"/><circle cx="16" cy="19" r="7" fill="#14161c"/>
+            </g>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag">AI &amp; Mobility</span>
+          <h3>Smartline</h3>
+          <p>An AI-focused transportation platform designed to streamline transit workflows and intelligent routing. Contributed across full-stack web application development.</p>
+          <div class="proj-tags"><span>React</span><span>Node.js</span><span>Full Stack</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-art">
+          <svg viewBox="0 0 560 380" aria-hidden="true">
+            <path fill="#14161c" d="M0 0h560v380H0z"/>
+            <rect x="40" y="36" width="480" height="380" rx="14" fill="#fff"/>
+            <rect x="64" y="60" width="88" height="14" rx="7" fill="#14161c"/>
+            <rect x="330" y="56" width="110" height="22" rx="11" fill="#e6e8ee"/>
+            <path d="M462 58h8l6 22h20l5-16h-28" fill="none" stroke="#14161c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="500" cy="56" r="8" fill="#2347e8"/>
+            <g fill="#eceef4"><rect x="64" y="104" width="132" height="168" rx="10"/><rect x="364" y="104" width="132" height="168" rx="10"/></g>
+            <g class="pick">
+              <rect x="214" y="104" width="132" height="168" rx="10" fill="#dfe6ff"/>
+              <path d="M250 160h60l8 76h-76z" fill="#2347e8"/>
+              <path d="M264 168v-12a16 16 0 0 1 32 0v12" fill="none" stroke="#14161c" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <path d="M112 146l18 12 18-12 26 20-14 20-10-6v52h-40v-52l-10 6-14-20z" fill="#14161c"/>
+            <path d="M398 160h50v56a14 14 0 0 1-14 14h-22a14 14 0 0 1-14-14z" fill="#8094d8"/>
+            <path d="M448 172h8a14 14 0 0 1 0 30h-8" fill="none" stroke="#8094d8" stroke-width="8"/>
+            <g fill="#cfd3dd"><rect x="64" y="290" width="92" height="12" rx="6"/><rect x="214" y="290" width="92" height="12" rx="6"/><rect x="364" y="290" width="92" height="12" rx="6"/></g>
+            <g fill="#14161c"><rect x="64" y="314" width="48" height="12" rx="6"/><rect x="214" y="314" width="48" height="12" rx="6"/><rect x="364" y="314" width="48" height="12" rx="6"/></g>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag">E-Commerce</span>
+          <h3>Credo W</h3>
+          <p>An online shopping platform built for smooth product browsing, storefront interaction, and reliable backend order workflows.</p>
+          <div class="proj-tags"><span>React</span><span>Node.js</span><span>E-Commerce</span></div>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-art">
+          <svg viewBox="0 0 560 380" aria-hidden="true">
+            <path fill="#2347e8" d="M0 0h560v380H0z"/>
+            <g fill="#fff">
+              <rect x="40" y="40" width="480" height="66" rx="10"/>
+              <rect x="40" y="118" width="480" height="66" rx="10"/>
+              <rect x="40" y="196" width="480" height="66" rx="10"/>
+              <rect x="40" y="274" width="480" height="66" rx="10"/>
+            </g>
+            <g id="stock"></g>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <span class="proj-tag">Operations</span>
+          <h3>StockFlow</h3>
+          <p>An inventory management system focused on tracking stock levels, product quantities, and operational records clearly.</p>
+          <div class="proj-tags"><span>Inventory System</span><span>Full Stack</span><span>In Progress</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band about" id="about">
+    <div class="section-head reveal">
+      <span class="eyebrow">Background</span>
+      <h2>Experience &amp; Education</h2>
+      <p class="section-sub">Combining university computer science foundations with real-world full stack web development.</p>
+    </div>
+
+    <div class="about-grid">
+      <article class="panel reveal">
+        <div class="panel-head">
+          <h3 class="panel-title">Acwad Technology</h3>
+          <span class="panel-meta">6 Months</span>
+        </div>
+        <p class="panel-sub">Web Development Experience</p>
+        <ul class="bullet-list">
+          <li>Worked on web application development using React and Node.js.</li>
+          <li>Contributed to both frontend interfaces and backend development tasks.</li>
+        </ul>
+      </article>
+
+      <article class="panel reveal">
+        <div class="panel-head">
+          <h3 class="panel-title">Alamein International University</h3>
+          <span class="panel-meta">Third-Year Student</span>
+        </div>
+        <p class="panel-sub">B.Sc. in Computer Science</p>
+        <p>Focused on software engineering fundamentals, relational databases, and building practical full-stack web solutions.</p>
+      </article>
+
+      <article class="panel full reveal" id="skills">
+        <div class="panel-head">
+          <h3 class="panel-title">Technical Skills &amp; Languages</h3>
+          <span class="panel-meta">Full Stack Web Development</span>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h4>Frontend</h4>
+            <div class="skill-pills"><span>React</span><span>HTML &amp; CSS</span><span>JavaScript</span></div>
+          </div>
+          <div class="skill-box">
+            <h4>Backend</h4>
+            <div class="skill-pills"><span>Node.js</span><span>REST APIs</span></div>
+          </div>
+          <div class="skill-box">
+            <h4>Databases</h4>
+            <div class="skill-pills"><span>MySQL</span><span>PostgreSQL</span></div>
+          </div>
+          <div class="skill-box">
+            <h4>Languages</h4>
+            <div class="skill-pills"><span>Arabic (Native)</span><span>English (Intermediate)</span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
 <footer class="band" id="contact">
-  <h2>Let's work together</h2>
-  <p>Have a project or a role in mind? Send me an email.</p>
-  <a class="mail" href="mailto:ohmarha5554@gmail.com">ohmarha5554@gmail.com</a>
-  <div class="acts"><button class="btn" id="copy" type="button">Copy email</button><a class="tel" href="tel:+201285552868">+20 128 555 2868</a></div>
+  <div class="footer-inner">
+    <span class="eyebrow">Contact</span>
+    <h2>Let's work together</h2>
+    <p>Have a project, internship, or full stack role in mind? Feel free to reach out directly.</p>
+    <a class="mail" href="mailto:ohmarha5554@gmail.com">ohmarha5554@gmail.com</a>
+    <div class="acts">
+      <button class="btn" id="copy" type="button">Copy Email</button>
+      <a class="btn ghost" href="https://github.com/ohmarha5554-spec" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+      <a class="tel" href="tel:+201285552868">+20 128 555 2868</a>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Omar Hany Adel Saed</span>
+      <span>Full Stack Developer &bull; Egypt</span>
+    </div>
+  </div>
 </footer>
 
 <script>
 {
   const $ = s => document.querySelector(s);
+  const root = document.documentElement;
+  const themeBtn = $('#theme-toggle');
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    root.dataset.theme = savedTheme;
+  }
+
+  const updateThemeIcon = () => {
+    const isDark = root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && matchMedia('(prefers-color-scheme:dark)').matches);
+    $('#theme-icon').innerHTML = isDark
+      ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+  };
+  updateThemeIcon();
+
+  themeBtn.addEventListener('click', () => {
+    const isDark = root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && matchMedia('(prefers-color-scheme:dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('theme', next);
+    updateThemeIcon();
+  });
+
   $('#stock').innerHTML = [250, 190, 60, 220].map((w, i) => {
     const y = 40 + i * 78, c = w < 100 ? '#e4572e' : '#2347e8';
     return `<rect x="58" y="${y + 15}" width="36" height="36" rx="7" fill="#dfe6ff"/><path d="M58 ${y + 28}h36M76 ${y + 15}v13" stroke="#14161c" stroke-width="3"/>
@@ -156,13 +648,27 @@ footer :focus-visible{outline-color:#fff}
     const b = e.currentTarget;
     try {
       await navigator.clipboard.writeText('ohmarha5554@gmail.com');
-      b.textContent = 'Email copied';
+      b.textContent = 'Email copied!';
     } catch {
       getSelection().selectAllChildren($('.mail'));
       b.textContent = 'Email selected';
     }
-    setTimeout(() => b.textContent = 'Copy email', 2000);
+    setTimeout(() => b.textContent = 'Copy Email', 2000);
   });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
 
   const card = $('.card'), me = $('.me'), rings = $('.frame svg');
   let x = 0, y = 0, tx = 0, ty = 0, last = -1e9;
