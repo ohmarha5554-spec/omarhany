@@ -238,7 +238,9 @@ h1{font-size:clamp(44px,6.4vw,80px);font-weight:800;line-height:1;letter-spacing
 .proj:hover{border-color:var(--link);box-shadow:var(--shadow);transform:translateY(-2px)}
 .proj:nth-of-type(even) .proj-art{order:2}
 @media(min-width:761px){.proj:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
-.proj-art svg{display:block;width:100%;height:auto;border-radius:12px}
+.proj-art{overflow:hidden;border-radius:12px;border:1px solid var(--line)}
+.proj-art img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .35s ease}
+.proj:hover .proj-art img{transform:scale(1.02)}
 .proj-body{display:flex;flex-direction:column;gap:12px}
 .proj-tag{
   display:inline-flex;
@@ -262,13 +264,6 @@ h1{font-size:clamp(44px,6.4vw,80px);font-weight:800;line-height:1;letter-spacing
   font-weight:600;
   color:var(--ink);
 }
-
-.bus{offset-path:path("M60 330H210Q240 330 240 300V190Q240 160 270 160H430Q460 160 460 130V70");offset-rotate:0deg;animation:ride 7s ease-in-out infinite alternate}
-@keyframes ride{from{offset-distance:0}to{offset-distance:100%}}
-.lvl{transform-box:fill-box;transform-origin:left;animation:fill 4s ease-in-out infinite alternate}
-@keyframes fill{from{transform:scaleX(.72)}to{transform:none}}
-.pick{animation:pick 3s ease-in-out infinite alternate}
-@keyframes pick{from{transform:none}to{transform:translateY(-10px)}}
 
 /* About, Experience & Skills */
 .about{border-top:1px solid var(--line)}
@@ -456,21 +451,7 @@ footer :focus-visible{outline-color:#fff}
     <div class="projects">
       <article class="proj reveal">
         <div class="proj-art">
-          <svg viewBox="0 0 560 380" aria-hidden="true">
-            <path fill="#dfe6ff" d="M0 0h560v380H0z"/>
-            <g fill="#c6d2ff">
-              <rect x="30" y="30" width="150" height="100" rx="10"/><rect x="30" y="170" width="150" height="110" rx="10"/><rect x="300" y="30" width="110" height="84" rx="10"/><rect x="300" y="208" width="230" height="142" rx="10"/><rect x="506" y="30" width="80" height="130" rx="10"/>
-            </g>
-            <path d="M60 330H210Q240 330 240 300V190Q240 160 270 160H430Q460 160 460 130V70" fill="none" stroke="#2347e8" stroke-width="16" stroke-linecap="round"/>
-            <g fill="#fff" stroke="#14161c" stroke-width="6">
-              <circle cx="60" cy="330" r="13"/><circle cx="240" cy="245" r="13"/><circle cx="350" cy="160" r="13"/><circle cx="460" cy="70" r="13"/>
-            </g>
-            <g class="bus">
-              <rect x="-32" y="-20" width="64" height="38" rx="9" fill="#14161c"/>
-              <path d="M-24-12h14v13h-14zM-6-12H8V1H-6zM12-12h13V1H12z" fill="#dfe6ff"/>
-              <circle cx="-16" cy="19" r="7" fill="#14161c"/><circle cx="16" cy="19" r="7" fill="#14161c"/>
-            </g>
-          </svg>
+          <img src="smartline.jpg" width="1376" height="768" loading="lazy" alt="Smartline AI transportation platform dashboard showing interactive city transit routes and AI ETA predictions">
         </div>
         <div class="proj-body">
           <span class="proj-tag">AI &amp; Mobility</span>
@@ -482,25 +463,7 @@ footer :focus-visible{outline-color:#fff}
 
       <article class="proj reveal">
         <div class="proj-art">
-          <svg viewBox="0 0 560 380" aria-hidden="true">
-            <path fill="#14161c" d="M0 0h560v380H0z"/>
-            <rect x="40" y="36" width="480" height="380" rx="14" fill="#fff"/>
-            <rect x="64" y="60" width="88" height="14" rx="7" fill="#14161c"/>
-            <rect x="330" y="56" width="110" height="22" rx="11" fill="#e6e8ee"/>
-            <path d="M462 58h8l6 22h20l5-16h-28" fill="none" stroke="#14161c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-            <circle cx="500" cy="56" r="8" fill="#2347e8"/>
-            <g fill="#eceef4"><rect x="64" y="104" width="132" height="168" rx="10"/><rect x="364" y="104" width="132" height="168" rx="10"/></g>
-            <g class="pick">
-              <rect x="214" y="104" width="132" height="168" rx="10" fill="#dfe6ff"/>
-              <path d="M250 160h60l8 76h-76z" fill="#2347e8"/>
-              <path d="M264 168v-12a16 16 0 0 1 32 0v12" fill="none" stroke="#14161c" stroke-width="6" stroke-linecap="round"/>
-            </g>
-            <path d="M112 146l18 12 18-12 26 20-14 20-10-6v52h-40v-52l-10 6-14-20z" fill="#14161c"/>
-            <path d="M398 160h50v56a14 14 0 0 1-14 14h-22a14 14 0 0 1-14-14z" fill="#8094d8"/>
-            <path d="M448 172h8a14 14 0 0 1 0 30h-8" fill="none" stroke="#8094d8" stroke-width="8"/>
-            <g fill="#cfd3dd"><rect x="64" y="290" width="92" height="12" rx="6"/><rect x="214" y="290" width="92" height="12" rx="6"/><rect x="364" y="290" width="92" height="12" rx="6"/></g>
-            <g fill="#14161c"><rect x="64" y="314" width="48" height="12" rx="6"/><rect x="214" y="314" width="48" height="12" rx="6"/><rect x="364" y="314" width="48" height="12" rx="6"/></g>
-          </svg>
+          <img src="credo-w.jpg" width="1376" height="768" loading="lazy" alt="Credo W e-commerce storefront showing minimalist fashion product cards and cart interface">
         </div>
         <div class="proj-body">
           <span class="proj-tag">E-Commerce</span>
@@ -512,16 +475,7 @@ footer :focus-visible{outline-color:#fff}
 
       <article class="proj reveal">
         <div class="proj-art">
-          <svg viewBox="0 0 560 380" aria-hidden="true">
-            <path fill="#2347e8" d="M0 0h560v380H0z"/>
-            <g fill="#fff">
-              <rect x="40" y="40" width="480" height="66" rx="10"/>
-              <rect x="40" y="118" width="480" height="66" rx="10"/>
-              <rect x="40" y="196" width="480" height="66" rx="10"/>
-              <rect x="40" y="274" width="480" height="66" rx="10"/>
-            </g>
-            <g id="stock"></g>
-          </svg>
+          <img src="stockflow.jpg" width="1376" height="768" loading="lazy" alt="StockFlow inventory management dashboard showing stock level indicators, SKU table, and summary metrics">
         </div>
         <div class="proj-body">
           <span class="proj-tag">Operations</span>
@@ -635,14 +589,6 @@ footer :focus-visible{outline-color:#fff}
     localStorage.setItem('theme', next);
     updateThemeIcon();
   });
-
-  $('#stock').innerHTML = [250, 190, 60, 220].map((w, i) => {
-    const y = 40 + i * 78, c = w < 100 ? '#e4572e' : '#2347e8';
-    return `<rect x="58" y="${y + 15}" width="36" height="36" rx="7" fill="#dfe6ff"/><path d="M58 ${y + 28}h36M76 ${y + 15}v13" stroke="#14161c" stroke-width="3"/>
-      <rect x="112" y="${y + 27}" width="${[84, 64, 92, 72][i]}" height="12" rx="6" fill="#14161c"/>
-      <rect x="230" y="${y + 26}" width="266" height="14" rx="7" fill="#e6e8ee"/>
-      <rect class="lvl" style="animation-delay:${-i * 1.3}s" x="230" y="${y + 26}" width="${w}" height="14" rx="7" fill="${c}"/>`;
-  }).join('');
 
   $('#copy').addEventListener('click', async e => {
     const b = e.currentTarget;
